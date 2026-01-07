@@ -1,0 +1,104 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+venv/
+env/
+ENV/
+
+# Node
+node_modules/
+.next/
+.swc/
+out/
+build/
+dist/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.DS_Store
+*.pem
+.env*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cursor/
+
+# Documentation (excluding from repo)
+*.md
+!README.md
+!docs/**/*.md
+
+# Logs
+logs/
+*.log
+*.log.*
+terminals/
+agent-tools/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+/tmp/
+nohup.out
+
+# Test outputs
+htmlcov/
+.coverage
+.pytest_cache/
+/cover/
+*.cover
+
+# Prometheus data
+prometheus_data/
+
+# Build artifacts
+*.pyc
+.pytest_cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Monitoring scripts (optional)
+monitor_evolution.py
+live_metrics.sh
+simple_monitor.sh
+watch_logs.sh
+TEST_WEBSOCKET.html

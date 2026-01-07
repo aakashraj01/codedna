@@ -1,0 +1,71 @@
+# Simplified requirements without strict version pinning
+
+# Core Framework
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-multipart
+
+# Genetic Algorithm & ML
+deap
+numpy
+scipy
+scikit-learn
+
+# AI/LLM
+ollama
+sentence-transformers
+
+# Database
+sqlalchemy
+alembic
+psycopg2-binary
+asyncpg
+
+# Cache & Queue
+redis
+celery[redis]
+flower
+
+# Monitoring
+prometheus-client
+structlog
+
+# HTTP Client
+httpx
+aiohttp
+
+# Data
+pandas
+
+# Utilities
+python-dotenv
+python-jose[cryptography]
+passlib[bcrypt]
+click
+rich
+tenacity
+pyyaml
+
+# Testing
+pytest
+pytest-asyncio
+pytest-cov
+pytest-mock
+faker
+locust
+
+# Code Quality
+black
+flake8
+mypy
+isort
+
+# WebSocket
+websockets
+python-socketio
+
+# Docker
+docker
+

@@ -1,0 +1,104 @@
+site_name: CodeDNA Documentation
+site_description: Self-Optimizing Backend Platform using Genetic Algorithms
+site_author: Aakash Raj
+site_url: https://codedna.dev
+
+repo_name: yourusername/codedna
+repo_url: https://github.com/yourusername/codedna
+
+theme:
+  name: material
+  palette:
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    
+    # Dark mode (default)
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: purple
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+  
+  icon:
+    repo: fontawesome/brands/github
+    logo: material/dna
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/yourusername/codedna
+    - icon: fontawesome/brands/linkedin
+      link: https://linkedin.com/in/yourprofile
+    - icon: fontawesome/brands/twitter
+      link: https://twitter.com/yourhandle
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Quick Start: quickstart.md
+    - Installation: installation.md
+    - Your First Optimization: first-optimization.md
+  - Architecture:
+    - Overview: architecture/overview.md
+    - Genetic Algorithm: architecture/genetic-algorithm.md
+    - Database Schema: architecture/database.md
+    - API Design: architecture/api.md
+  - How It Works:
+    - Genetic Evolution: how-it-works/evolution.md
+    - Fitness Function: how-it-works/fitness.md
+    - Safe Deployment: how-it-works/deployment.md
+  - Integration:
+    - Python Agent: integration/python-agent.md
+    - Go Agent: integration/go-agent.md
+    - Docker: integration/docker.md
+    - Kubernetes: integration/kubernetes.md
+  - API Reference:
+    - Projects: api/projects.md
+    - Optimization: api/optimization.md
+    - Metrics: api/metrics.md
+    - AI Features: api/ai.md
+  - Advanced:
+    - Custom Fitness Functions: advanced/custom-fitness.md
+    - Multi-Objective Optimization: advanced/multi-objective.md
+    - Performance DNA: advanced/performance-dna.md
+  - Contributing:
+    - Development Setup: contributing/setup.md
+    - Code Style: contributing/style.md
+    - Testing: contributing/testing.md
+

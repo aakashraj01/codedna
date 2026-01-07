@@ -1,0 +1,84 @@
+global:
+  scrape_interval: 30s
+  scrape_timeout: 25s  # Increased for high-load scenarios
+  evaluation_interval: 30s
+  external_labels:
+    cluster: 'codedna-dev'
+    environment: 'development'
+
+# Alertmanager configuration (optional - for production)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets:
+#           - alertmanager:9093
+
+# Load rules once and periodically evaluate them
+rule_files:
+  # - "rules/*.yml"
+
+# Scrape configurations
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          service: 'prometheus'
+
+  # CodeDNA Backend API
+  - job_name: 'codedna-backend'
+    static_configs:
+      - targets: ['host.docker.internal:8000']  # Running locally
+        labels:
+          service: 'codedna-backend'
+          component: 'api'
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+    scrape_timeout: 25s
+
+  # E-commerce Sample API (target for optimization)
+  - job_name: 'ecommerce-api'
+    static_configs:
+      - targets: ['host.docker.internal:8001']  # Running locally, not in Docker
+        labels:
+          service: 'ecommerce-api'
+          component: 'sample-app'
+          optimization_target: 'true'
+    metrics_path: '/metrics/'
+    scrape_interval: 60s  # Longer interval for Big Billion Day load
+    scrape_timeout: 55s  # Long timeout to handle overloaded API
+  
+  # E-commerce Test Containers (created by genetic algorithm)
+  - job_name: 'ecommerce-api-test'
+    static_configs:
+      - targets: ['ecommerce-apitest:8000']  # Fixed: no hyphen in container name!
+        labels:
+          service: 'ecommerce-api-test'
+          component: 'optimization-test'
+          codedna_managed: 'true'
+    metrics_path: '/metrics/'
+    scrape_interval: 15s  # Scrape every 15 seconds (slower for heavy load)
+    scrape_timeout: 12s  # Long timeout for test containers under stress
+
+  # PostgreSQL Exporter (if we add it later)
+  # - job_name: 'postgres'
+  #   static_configs:
+  #     - targets: ['postgres-exporter:9187']
+  #       labels:
+  #         service: 'postgres'
+
+  # Redis Exporter (if we add it later)
+  # - job_name: 'redis'
+  #   static_configs:
+  #     - targets: ['redis-exporter:9121']
+  #       labels:
+  #         service: 'redis'
+
+  # Grafana
+  - job_name: 'grafana'
+    static_configs:
+      - targets: ['grafana:3000']
+        labels:
+          service: 'grafana'
+
